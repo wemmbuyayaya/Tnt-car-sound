@@ -11,11 +11,13 @@ jobs:
           java-version: '25'
           distribution: 'microsoft'
       - run: |
-          unzip -q *.zip
-          cd tnt-cart-sound
-          chmod +x gradlew
-          ./gradlew build
+          for z in *.zip; do unzip -qo "$z"; done
+          for d in */; do
+            if [ -f "$d/gradlew" ]; then
+              (cd "$d" && chmod +x gradlew && ./gradlew build)
+            fi
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: mod-jar
-          path: tnt-cart-sound/build/libs/*.jar
+          path: '*/build/libs/*.jar'
